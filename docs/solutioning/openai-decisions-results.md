@@ -1,5 +1,7 @@
 # OpenAI Decisions comparison — 9 October 2026
 
+> **Update, 22 December 2026:** live interviews judge with Jev again, now `jev-1.16.0` at its 0.85 gates. On the same validation cases it scored silence 21/22, turn 75/82, real topic coverage 179/200 and synthetic grade 48/48, with no false continuations. The rest of this page records the October comparison against Jev 1.13.
+
 **Decisions is close enough for the interview judging use case after two small confidence-gate changes. Stop tuning here.** Retain the literal request translation, use `P(continue) >= 0.70` for silence, and accept an `explored` selection at `P(explored) >= 0.50` when participant evidence exists. All other criteria, gates, evidence requirements and deadlines remain unchanged.
 
 This is a practical judgment under Andrew's requested “close is enough” standard, not statistical equivalence. The branch contains the experiment adapter and calibrated result reader. The live provider has not been switched or deployed. Simulator/game replacement and live voice behavior were not tested in this tranche.

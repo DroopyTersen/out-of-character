@@ -1,7 +1,7 @@
-# Decisions API judge for the interview.
-OPENAI_API_KEY=
-# Jev for the practice simulator and the evaluation arms.
+# Jev judges the interview, the practice simulator and the evaluation arms.
 TYPESAFE_API_KEY=
+# Optional: only the OpenAI Decisions arms of ai/decisions/run.ts read it.
+OPENAI_API_KEY=
 AZURE_OPENAI_API_INSTANCE_NAME=
 AZURE_OPENAI_API_KEY=
 AZURE_OPENAI_AGENT_MODEL=gpt-6.1-sol

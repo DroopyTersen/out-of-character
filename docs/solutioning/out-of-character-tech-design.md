@@ -127,7 +127,7 @@ const result = await evaluate({
 
 Keep this a narrow application module, with a Noul question builder, an experimental Score builder, one provider call, and output validation. Avoid a general judging framework. The CLI experiment and Worker import the same implementation.
 
-The current documented stable model is `jev-1.13.0`. Pin the measured version for the experiment and gameplay; log the returned model ID. Current documented context limits are 64k tokens for the complete request and 32k for state plus the longest question. Measure the assembled 42-question payload against those limits. Question count alone does not establish whether it fits. [Model versions and limits](https://docs.typesafe.ai/models).
+The pinned model is `jev-1.16.0` (`JEV_MODEL`), TypeSafe's first long-term-support release, moved from `jev-1.13.0` on December 22, 2026. Rerun `eval:jev`, `eval:simulator`, the highlights evaluation and the interview comparison (`ai/decisions/run.ts --arms=jev`) before changing it, because probabilities shift between versions; log the returned model ID. Current documented context limits are 64k tokens for the complete request and 32k for state plus the longest question. Measure the assembled 42-question payload against those limits. Question count alone does not establish whether it fits. [Model versions and limits](https://docs.typesafe.ai/models).
 
 Require exactly one finite `[0,1]` probability for every requested ID. Reject incomplete, unknown-ID, or invalid responses as a failed snapshot; do not replace absent characters with zero. One response updates the whole displayed field atomically. Record provider timings and token counts separately from browser end-to-end latency.
 

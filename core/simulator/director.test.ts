@@ -86,12 +86,13 @@ test('invalid signals cannot trigger reviews and scores are not signals', () => 
   expect(gate.usage.callsByAudience).toEqual({ trainee: 0, actor: 0 });
 });
 
-test('actor concerns earn a second opinion at .60 without lowering trainee thresholds', async () => {
+test('actor concerns earn a second opinion at .60, or .85 for style, without lowering trainee thresholds', async () => {
   for (const condition of ACTOR_CONDITIONS) {
+    const threshold = condition === 'style' ? .85 : .6;
     const gate = new DirectorGate();
-    gate.observe('actor', [{ condition, probability: .59 }]);
+    gate.observe('actor', [{ condition, probability: threshold - .01 }]);
     expect(gate.review('actor', 1000, 1, complete).decision).toBe('no_trigger');
-    gate.observe('actor', [{ condition, probability: .6 }]);
+    gate.observe('actor', [{ condition, probability: threshold }]);
     await gate.review('actor', 2000, 1, complete).work;
     expect(gate.usage.callsByAudience.actor).toBe(1);
   }

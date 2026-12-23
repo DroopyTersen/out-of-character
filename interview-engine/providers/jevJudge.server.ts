@@ -1,8 +1,8 @@
 import { createTypeSafeAi } from '@ai-sdk/typesafe-ai';
 import type { Judge } from './judge.server';
 
-/** The one Jev version: the practice simulator and the evaluation arms judge with it. */
-export const JEV_MODEL = 'jev-1.13.0';
+/** The one Jev version: live interviews, the practice simulator and the evaluation arms judge with it. */
+export const JEV_MODEL = 'jev-1.16.0';
 
 /** Jev on TypeSafe. The key is read when a call is made, so a host without one can build providers it never judges with. */
 export const judgeModel = (options: { apiKey?: string; fetch?: typeof fetch }) =>

@@ -57,7 +57,7 @@ The simulator workshop includes these previews:
 - `/storybook/simulator-selection`: scrollable collections, character changes, connection availability, and microphone errors.
 - `/storybook/simulator-live`: replay, pause, seek, and reset recorded dialogue, animated objectives, hints, skill bars, and connection states.
 - `/storybook/simulator-voice`: client/trainee/overlap spectra, connection states, intensity, pause/reset/replay, and reduced motion.
-- `/storybook/simulator-voice-lab`: the Voice Lab with prepared clips, portraits, and client profiles.
+- `/storybook/simulator-voice-lab`: the Voice Lab with prepared GPT-Live 1.2 clips, portraits, and client profiles.
 - `/storybook/simulator-debrief`: completed coaching, final grades, and source quotations.
 - `/storybook/simulator-report-compiling`, `/storybook/simulator-report-writing`, and `/storybook/simulator-report-failed`: report generation, streaming, retry/status failures, missing readings, interrupted and ungraded examples. Use **Replay generation** to see the full transition without a paid request.
 - `/storybook/simulator-judging`: authored transcripts, stored real Jev judgments, source evidence, and historical raw distributions. Opening any story uses no microphone or paid API.

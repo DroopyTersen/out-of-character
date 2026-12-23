@@ -3,11 +3,10 @@ import { foundryConfig } from '../ai/foundry.server.ts';
 import { readFile, writeFile } from 'node:fs/promises';
 import { clients } from '../ai/simulator/scenarios.server.ts';
 import { clientProfiles } from '../app/simulator/client-profiles.ts';
-import { liveVoices } from '../core/simulator/voices.ts';
-import { LIVE_MODEL } from '../app/server/simulator/live.server.ts';
+import { liveVoices, VOICE_LAB_MODEL as model } from '../core/simulator/voices.ts';
 import { captureLiveClip, encodeLiveClip, hash, trimmedPcm } from './lib/live-voice-clip.mjs';
 
-// Generate public, reusable audition clips with the same model and voices as live practice.
+// Generate public, reusable audition clips with the Voice Lab model. Live practice accepts the same voices.
 // Usage: bun --env-file=.dev.vars scripts/voice-lab-samples.mjs --paid
 //   [--client=morgan,jamie] [--voice=cedar,willow] [--concurrency=4] [--force] [--dry-run]
 const option = name => process.argv.find(value => value.startsWith(`--${name}=`))?.slice(name.length + 3);
@@ -19,7 +18,6 @@ for (const id of selectedVoices) if (!liveVoices.some(voice => voice.id === id))
 if (!Number.isInteger(concurrency)) throw new Error('Concurrency must be an integer.');
 
 const manifestPath = 'scripts/voice-lab-manifest.json';
-const model = process.env.AZURE_OPENAI_LIVE_MODEL || LIVE_MODEL;
 const manifest = existsSync(manifestPath) ? JSON.parse(await readFile(manifestPath, 'utf8')) : { model, clips: {} };
 const instructions = client => `You are ${client.name}, a client speaking in a consultancy meeting. Play this personality with expressive, theatrical commitment while sounding like a real person. ${client.behavior} This is a short prepared voice sample, not an interactive conversation. Speak in English. Do not invent project details or say stage directions aloud.`;
 const opening = sample => `Speak now as the client. Say this paragraph once, keeping its meaning and most of its wording. Do not introduce it, explain it, or add anything afterward: ${sample}`;
@@ -38,8 +36,10 @@ function closeEnough(expected, actual) {
     && heard.slice(-5).includes(target.at(-1));
 }
 
-const capture = (client, voice, sample) => captureLiveClip({
-  voice, instructions: instructions(client), opening: opening(sample),
+// Voices from other languages sometimes translate the line, so a retry repeats the language rule beside it.
+const capture = (client, voice, sample, attempt) => captureLiveClip({
+  model, voice, instructions: instructions(client),
+  opening: attempt === 1 ? opening(sample) : `Speak only English, whatever your accent. Do not translate. ${opening(sample)}`,
 });
 const encode = (result, path) => encodeLiveClip(result, path);
 
@@ -77,7 +77,7 @@ async function worker() {
     for (let attempt = 1; attempt <= 3; attempt++) {
       if (fatal) return;
       try {
-        result = await capture(client, voice, sample);
+        result = await capture(client, voice, sample, attempt);
         if (!closeEnough(sample, result.transcript)) throw new Error(`Transcript differed too much: ${result.transcript}`);
         const duration = trimmedPcm(result).length / 48_000;
         if (duration < 5 || duration > 35) throw new Error(`Implausible speech duration: ${duration.toFixed(1)}s`);

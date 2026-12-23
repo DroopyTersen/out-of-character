@@ -126,10 +126,10 @@ export function foundryProviders(config: FoundryConfig & { judge?: Judge }, plat
 ```
 
 ```ts
-import { createDecisionJudge } from './providers/decisionJudge.server';
+import { createJevJudge } from './providers/jevJudge.server';
 
-const judge = createDecisionJudge({ apiKey: openaiKey });
-// Jev stays available for evaluation: createJevJudge({ apiKey: typesafeKey }) from './providers/jevJudge.server'
+const judge = createJevJudge({ apiKey: typesafeKey });
+// Or OpenAI Decisions: createDecisionJudge({ apiKey: openaiKey }) from './providers/decisionJudge.server'
 const providers = foundryProviders({ ...foundry, judge }, platform);
 ```
 
@@ -140,7 +140,7 @@ The voice control channel is a WebSocket upgrade, and each platform completes th
 - **Cloudflare:** `fetch` already performs the upgrade. The `socket` opener only calls `accept()` on `response.webSocket`.
 - **Bun:** `fetch` does not upgrade. The reference host's `fetch` opens a `WebSocket` instead, and its `socket` opener collects that socket from the stand-in response.
 
-Creating a judge makes no provider call. Narrative-only callers can omit `judge`; the helper then supplies an unconfigured judge whose only behavior is to fail a judging call with a clear message. The repository's Cloudflare and Bun hosts inject `createDecisionJudge` with `OPENAI_API_KEY`; `providers/jevJudge.server.ts` is the only file that imports `@ai-sdk/typesafe-ai`, so a host that never copies it needs no TypeSafe dependency.
+Creating a judge makes no provider call. Narrative-only callers can omit `judge`; the helper then supplies an unconfigured judge whose only behavior is to fail a judging call with a clear message. The repository's Cloudflare and Bun hosts inject `createJevJudge` with `TYPESAFE_API_KEY`; `providers/jevJudge.server.ts` is the only file that imports `@ai-sdk/typesafe-ai`, so a host that never copies it needs no TypeSafe dependency.
 
 ## Approved input
 

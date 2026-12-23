@@ -87,6 +87,9 @@
 .sim-voice-lab-select select { width: 100%; min-height: 48px; padding: 8px 12px; color: #eef9ff; background: #102f41; border: 1px solid #4b90ab; border-radius: 4px; font: 18px 'Chakra Petch', sans-serif; }
 .sim-voice-lab-description { margin-top: 12px; min-height: 45px; color: #c5d7e4; line-height: 1.5; }
 .sim-voice-lab-description strong { color: #44efcd; margin-right: 8px; }
+.sim-voice-lab-set { display: inline-block; margin-right: 6px; padding: 1px 8px; border: 1px solid #44efcd; border-radius: 20px; color: #44efcd; font-size: 12px; }
+.sim-voice-lab-set.standard { border-color: #6f8ea3; color: #a9c0d0; }
+.sim-voice-lab-set.new { border-color: #f1c76a; color: #f1c76a; }
 .sim-voice-lab-source, .sim-voice-lab-default { margin-top: 9px; color: #92b1c7; font-size: 13px; line-height: 1.5; }
 .sim-voice-lab-default button { margin-left: 8px; padding: 4px 8px; font-size: 12px; }
 .sim-voice-lab-sample { margin-top: 18px; padding: 18px; border: 1px solid #32768b; background: #0a2332; }

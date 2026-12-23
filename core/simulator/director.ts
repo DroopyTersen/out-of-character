@@ -20,7 +20,8 @@ type Lane = { busy: boolean; lastStart: number | null; issues: Map<DirectorCondi
 const lane = (): Lane => ({ busy: false, lastStart: null, issues: new Map(), current: [] });
 const valid = (signal: DirectorSignal) => 'selected' in signal || (Number.isFinite(signal.probability) && signal.probability >= 0 && signal.probability <= 1);
 // Actor signals request a second opinion; Sol still decides whether to intervene.
-const thresholds: Partial<Record<DirectorCondition, number>> = { disrespect: .85, mistake: .85, stalled: .8 };
+// Style is stricter: Jev 1.16 reads up to .8 on good meetings, and Sol then coaches a client who needs no note.
+const thresholds: Partial<Record<DirectorCondition, number>> = { disrespect: .85, mistake: .85, stalled: .8, style: .85 };
 const eligible = (signal: DirectorSignal) => 'selected' in signal ? signal.selected : valid(signal) && signal.probability >= (thresholds[signal.condition] ?? .6);
 const probability = (signal: DirectorSignal) => 'probability' in signal ? signal.probability : 0;
 const prioritized = (audience: DirectorAudience, signals: DirectorSignal[]) => audience === 'actor' ? [...signals].sort((a, b) => probability(b) - probability(a)) : signals;

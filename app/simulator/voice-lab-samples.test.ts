@@ -2,8 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFile, readdir } from 'node:fs/promises';
 import { expect, test } from 'bun:test';
 import { clients } from '../../ai/simulator/scenarios.server';
-import { liveVoices } from '../../core/simulator/voices';
-import { LIVE_MODEL } from '../server/simulator/live.server';
+import { liveVoices, VOICE_LAB_MODEL } from '../../core/simulator/voices';
 import { clientProfiles } from './client-profiles';
 
 const root = new URL('../../', import.meta.url);
@@ -14,7 +13,7 @@ test('every client and voice combination has an audio clip for the current sampl
     clips: Record<string, { sampleHash: string; audioHash: string; transcript: string; seconds: number }>;
   };
   const expected = clients.flatMap(client => liveVoices.map(voice => `${client.id}/${voice.id}`));
-  expect(manifest.model).toBe(LIVE_MODEL);
+  expect(manifest.model).toBe(VOICE_LAB_MODEL);
   expect(Object.keys(manifest.clips).sort()).toEqual(expected.sort());
   const directory = new URL('public/simulator/voice-lab/', root);
   expect((await readdir(directory)).sort()).toEqual(clients.map(client => client.id).sort());

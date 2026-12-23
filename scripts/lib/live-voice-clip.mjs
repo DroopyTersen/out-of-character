@@ -6,7 +6,8 @@ import { foundryConfig, foundryUrl } from '../../ai/foundry.server.ts';
 const silence = Buffer.alloc(960).toString('base64'); // 20 ms of mono PCM16 at 24 kHz.
 export const hash = value => createHash('sha256').update(value).digest('hex');
 
-export function captureLiveClip({ voice, instructions, opening, timeoutMs = 55_000 }) {
+/** Records with the live practice deployment unless `model` names another one. */
+export function captureLiveClip({ model, voice, instructions, opening, timeoutMs = 55_000 }) {
   return new Promise((resolve, reject) => {
     const foundry = foundryConfig(process.env);
     const socket = new WebSocket(foundryUrl(foundry, '/live/sessions').replace('https:', 'wss:'), {
@@ -39,7 +40,7 @@ export function captureLiveClip({ voice, instructions, opening, timeoutMs = 55_0
     socket.addEventListener('open', () => send({
       type: 'session.start',
       session: {
-        model: foundry.liveModel, instructions, delegation: { type: 'client' }, store: false,
+        model: model ?? foundry.liveModel, instructions, delegation: { type: 'client' }, store: false,
         audio: { format: { type: 'audio/pcm', rate: 24000 }, output: { voice } },
       },
     }));
